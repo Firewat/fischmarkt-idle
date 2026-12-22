@@ -117,7 +117,8 @@ for (let i = 0; i < 10; i++) { const a = box(.62, .08, 1.9, i % 2 ? K.cream : K.
 box(2.4, .6, .1, K.cream, 0, 3.75, .3, theke); sign('FRISCHER FISCH', .46, '#efe8d0', '#24343a', 0, 3.72, .36, theke);
 box(.45, .35, .35, K.yellow, -2.3, 1.2, -.1, theke); box(.3, .16, .1, K.ink, -2.3, 1.45, -.1, theke);
 const bin = grp(-2.7, 0, -.75); cyl(.8, .68, 1, K.grey, 0, .5, 0, bin, 18); cyl(.84, .84, .1, K.dark, 0, 1, 0, bin, 18); box(.5, .4, .06, K.red, .5, .55, .52, bin).rotation.y = .75;
-const boat = grp(-2.6, -.55, -16.4); box(5, .9, 1.9, K.red, 0, .3, 0, boat); box(5.2, .2, 2.1, K.cream, 0, .8, 0, boat); box(1.5, 1.4, 1.4, K.cream, 1, 1.6, 0, boat); box(1.7, .12, 1.6, K.teal, 1, 2.35, 0, boat); for (const x of [.65, 1.35]) box(.45, .5, 1.45, K.glass, x, 1.75, 0, boat); cyl(.05, .07, 3.4, K.wood, -1, 2.5, 0, boat, 8); cyl(.04, .04, 2.4, K.wood, -1.7, 2.9, 0, boat, 6).rotation.z = 1; for (const x of [-1.8, -.4]) ball(.28, K.orange, x, .3, 1, boat); bake(boat);
+function ship(boat, hull, roof) { box(5, .9, 1.9, hull, 0, .3, 0, boat); box(5.2, .2, 2.1, K.cream, 0, .8, 0, boat); box(1.5, 1.4, 1.4, K.cream, 1, 1.6, 0, boat); box(1.7, .12, 1.6, roof, 1, 2.35, 0, boat); for (const x of [.65, 1.35]) box(.45, .5, 1.45, K.glass, x, 1.75, 0, boat); cyl(.05, .07, 3.4, K.wood, -1, 2.5, 0, boat, 8); cyl(.04, .04, 2.4, K.wood, -1.7, 2.9, 0, boat, 6).rotation.z = 1; for (const x of [-1.8, -.4]) ball(.28, K.orange, x, .3, 1, boat); return bake(boat); }
+const boat = ship(grp(-2.6, -.55, -16.4), K.red, K.teal);
 const truck = grp(-3.4, 0, -10.6); box(1.6, 1.4, 2, K.cream, 0, 1.05, -.5, truck); box(1.64, .25, 2.02, K.teal, 0, 1.05, -.5, truck); box(1.5, 1, .9, K.yellow, 0, .85, 1, truck); box(1.25, .42, .05, K.glass, 0, 1.08, 1.46, truck); for (const x of [-.5, .5]) box(.25, .16, .05, K.line, x, .55, 1.46, truck); for (const x of [-.75, .75]) for (const z of [-1, .95]) cyl(.32, .32, .22, K.ink, x, .32, z, truck).rotation.z = PI / 2; bake(truck);
 for (const g of [hafen, kuehl, buero, theke, bin]) bake(g); bake(town);
 const gulls = [0, 1, 2].map(i => { const g = grp(); ball(.16, K.white, 0, 0, 0, g, .8, .8, 1.7); ball(.1, K.white, 0, .1, .28, g); cyl(0, .04, .16, K.orange, 0, .1, .42, g, 5).rotation.x = PI / 2; bake(g); g.wings = [-1, 1].map(s => { const w = grp(0, .05, 0, g); box(.62, .03, .22, i % 2 ? K.grey : K.cream, s * .36, 0, 0, w); return w; }); return g; });
@@ -137,13 +138,36 @@ function stride(g, t, k) { const a = Math.sin(t) * .7 * k; g.legs[0].rotation.x 
 const player = person(K.yellow, { long: 1, hat: K.dark, bag: 1, shoes: K.teal, sole: K.cream }); player.position.set(1, 0, 3);
 
 /* ---------- Gekaufte Technik ---------- */
-const props = { iot: grp(-5.3, 3, -6.2), cool: grp(-4.5, 1.6, -6.05), nose: grp(-.75, 0, -2.5), fefo: grp(-3.2, 2.9, -2.2), tech: person(0x7d6bb0, { hat: K.orange }), ai: grp(3.4, 0, -11), auto: grp(-2.1, 1.75, 7.3) };
+const props = { iot: grp(-5.3, 3, -6.2), nose: grp(-.75, 0, -2.5), fefo: grp(-3.2, 2.9, -2.2), tech: person(0x7d6bb0, { hat: K.orange }), ai: grp(3.4, 0, -11), auto: grp(-2.1, 1.75, 7.3) };
 cyl(.04, .04, .9, K.ink, 0, .45, 0, props.iot, 6); ball(.18, K.yellow, 0, .95, 0, props.iot); for (const r of [.35, .55]) add(new T.TorusGeometry(r, .03, 5, 14, 1.4), K.yellow, 0, .95, 0, props.iot).rotation.z = .87;
-box(1.3, .9, .4, K.cream, 0, 0, 0, props.cool); cyl(.33, .33, .06, K.dark, -.2, 0, .22, props.cool, 16).rotation.x = PI / 2; box(.7, .08, .03, K.ice, -.2, 0, .27, props.cool);
 box(.5, .8, .4, K.orange, 0, .4, 0, props.nose); box(.34, .22, .05, K.ice, 0, .62, .2, props.nose); const nn = cyl(.05, .17, .4, K.skin, 0, .95, .1, props.nose, 10); nn.rotation.x = .5; props.nose.rotation.y = PI / 2;
 props.fefo.add(label('FEFO', '#2f7d70', .36)); props.auto.add(label('RABATT', '#c8473d', .36)); props.tech.position.set(-.5, 0, -6.4); props.tech.rotation.y = -1.2;
 box(.62, .75, .45, K.teal, 0, .62, 0, props.ai); box(.54, .42, .42, K.cream, 0, 1.28, 0, props.ai); box(.42, .22, .03, K.glass, 0, 1.3, .21, props.ai); for (const x of [-.1, .1]) box(.06, .09, .03, K.ice, x, 1.3, .225, props.ai); cyl(.02, .02, .3, K.ink, 0, 1.6, 0, props.ai, 5); ball(.07, K.red, 0, 1.77, 0, props.ai);
-for (const k of ['iot', 'cool', 'nose', 'ai']) bake(props[k]); for (const k in props) props[k].visible = false;
+for (const k of ['iot', 'nose', 'ai']) bake(props[k]); for (const k in props) props[k].visible = false;
+
+/* ---------- Die Stadt wächst mit den Ausbaustufen ---------- */
+const PIER = { x: 4.7 }, AT = [2, 4, 6, 8, 11, 14, 17, 20, 24, 28, 32], stages = { fleet: [], store: [], shop: [] }, reached = { fleet: 0, store: 0, shop: 0 }, popping = [];
+const grown = (k, x, y, z, ry, f) => { const g = grp(x, y, z, scene, ry); f(g); bake(g); g.visible = false; stages[k].push(g); return g; };
+const extraBoats = []; const more = (x, z, ry, a, b) => { const g = grp(x, -.55, z, scene, ry); ship(g, a, b); g.visible = false; stages.fleet.push(g); extraBoats.push(g); };
+more(-9.5, -18.5, .2, K.teal, K.yellow);
+const pier = grown('fleet', PIER.x, 0, -18, 0, g => { box(2.3, .12, 12.6, K.wood, 0, .2, 0, g); for (let i = 0; i < 14; i++) box(2.3, .02, .05, K.dark, 0, .27, -5.9 + i * .9, g); for (const z of [-5.6, -1.8, 2, 5.4]) for (const x of [-1.1, 1.1]) { cyl(.12, .14, 1.9, K.dark, x, -.15, z, g, 8); cyl(.15, .15, .08, K.cream, x, .82, z, g, 8); } box(1, .5, .7, K.wood, .5, .5, -5.2, g); ball(.26, K.orange, -.6, .5, -5.3, g); });
+more(7.4, -15.6, PI / 2, K.yellow, K.red); more(1.9, -20.4, PI / 2, 0x5b8fa8, K.cream); more(7.4, -21.6, PI / 2, K.green, K.orange); more(-5.5, -23.5, -.1, K.orange, K.teal);
+grown('fleet', -16, -.6, -36, .08, g => { box(22, 2.6, 5, K.dark, 0, 1, 0, g); box(22.4, .5, 5.2, K.red, 0, .1, 0, g); box(3.4, 5, 4.2, K.cream, 8, 4.4, 0, g); box(3.6, .7, 4.4, K.glass, 8, 5.7, 0, g); cyl(.6, .7, 2.2, K.red, 8.4, 7.9, 0, g); for (let i = 0; i < 5; i++) for (let j = 0; j < 2 + i % 2; j++) box(2.8, 1.4, 4, [K.teal, K.orange, K.yellow, K.cream][(i + j) % 4], -8.6 + i * 3.1, 3 + j * 1.42, 0, g); });
+more(12.5, -19, .4, K.red, K.cream); more(-14, -24, .1, K.yellow, K.teal);
+// Kühlcontainer, danach Kühltürme
+const tints = [K.teal, K.cream, K.yellow, K.ice, K.orange, K.teal];
+for (let i = 0; i < 6; i++) grown('store', 5.5, Math.floor(i / 2) * 1.42, i % 2 ? -3.6 : -6.6, 0, g => { box(1.6, 1.38, 2.7, tints[i], 0, .7, 0, g); for (let j = 0; j < 8; j++) box(.05, 1.2, .1, K.dark, -.81, .7, -1.15 + j * .33, g); box(.06, .7, .7, K.grey, -.84, .75, .75, g); cyl(.24, .24, .06, K.ink, -.88, .75, .75, g).rotation.z = PI / 2; });
+for (const x of [-1, 1]) grown('store', x * 9.3, 0, -11.2, 0, g => { cyl(1.3, 1.3, 8, K.ice, 0, 4, 0, g, 18); cyl(1.36, 1.36, .5, K.teal, 0, 6.6, 0, g, 18); cyl(1.36, 1.36, .5, K.teal, 0, 2.2, 0, g, 18); cyl(.1, 1.36, .7, K.cream, 0, 8.3, 0, g, 18); });
+// Filialen: erst die Läden an der Straße, danach Hochhäuser
+[[-1, -1.5], [1, -1.6], [-1, 10.6], [1, 10.8], [-1, 4.4], [1, 4.6], [-1, -7.2], [1, -7.6]].forEach(([k, z], i) => grown('shop', k * 7.25, 0, z, 0, g => {
+  box(1.1, .12, .14, K.ink, k * .1, 4.55, 0, g); box(.95, 1.5, .16, K.red, 0, 3.7, 0, g); for (const f of [1, -1]) sign('FISCH', .3, '#f2b83a', '#24343a', 0, 4.1, f * .1, g, f > 0 ? 0 : PI); for (const f of [1, -1]) sign(String(i + 2), .55, '#efe8d0', '#24343a', 0, 3.5, f * .1, g, f > 0 ? 0 : PI);
+  box(.75, .7, 2, K.teal, k * .1, .45, 0, g); box(.85, .1, 2.1, K.ice, k * .1, .85, 0, g); for (let j = 0; j < 4; j++) ball(.16, 0x9db9bd, k * .1, .98, -.7 + j * .46, g, 1.5, .6, .8); for (let j = 0; j < 6; j++) box(1.1, .07, .38, j % 2 ? K.cream : K.red, -k * .02, 2.15, -.95 + j * .38, g); for (const f of [-.95, .95]) cyl(.04, .04, 2, K.wood, -k * .35, 1.15, f, g, 6); }));
+for (const [x, z, h] of [[-9, 33, 17], [3, 36, 24], [-22, 14, 20]]) grown('shop', x, 0, z, 0, g => { box(6, h, 6, K.teal, 0, h / 2, 0, g); for (let y = 2; y < h - 1; y += 2) { box(6.1, 1, 5, K.glass, 0, y, 0, g); box(5, 1, 6.1, K.glass, 0, y, 0, g); } box(6.5, .5, 6.5, K.cream, 0, h, 0, g); ball(1.3, K.orange, 0, h + 1.9, 0, g, 1.7, .9, .6); cyl(.05, .95, 1.2, K.orange, 2.5, h + 1.9, 0, g, 4).rotation.z = PI / 2; });
+function grow(lv) {                                         // zeigt alles, was die Stufen freischalten
+  let fresh = false; for (const k in stages) { const n = AT.filter(a => lv[k] >= a).length; while (reached[k] < Math.min(n, stages[k].length)) { const g = stages[k][reached[k]++]; g.visible = true; g.scale.setScalar(.01); popping.push({ g, t: 0 }); fresh = true; } while (reached[k] > n) stages[k][--reached[k]].visible = false; }
+  return fresh;
+}
+const pierOpen = () => reached.fleet > 1, blocks = () => [[5.5, -6.6, .8, 1.35], [5.5, -3.6, .8, 1.35]].slice(0, reached.store);
 
 /* ---------- Kisten und Fische ---------- */
 const MAX = 60, dummy = new T.Object3D(), color = new T.Color();
@@ -153,16 +177,16 @@ const crates = inst(new T.BoxGeometry(.78, .32, .78), MAX), fishes = inst(bodyGe
 function setI(m, i, x, y, z, ry, c) { dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); m.setColorAt(i, color.setHex(c)); }
 const flush = l => { for (const m of l) { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; } };
 let binLabel = null, binN = -1;
-function drawStock(S, freshness, kg) {
-  const n = Math.min(MAX, S.stock.length), total = S.build.waste + S.holdStats.waste, w = Math.min(150, total);
+function drawStock(S, fresh, binText) {                     // fresh: je sichtbarer Kiste die Resttage oder null
+  const n = Math.min(MAX, fresh.length), w = Math.min(150, Math.round(14 * Math.log2(1 + S.sum.waste / 60)));
   for (let i = 0; i < n; i++) {
-    const e = freshness(S.stock[i]), f = e === null ? 0x9db9bd : e > 3 ? 0x58b36f : e > 1.3 ? 0xf2b83a : 0xc8473d, k = i % 20, r = Math.floor(k / 5), x = -1.95 - r * .98, z = -5.96 + (k % 5) * .88, y = .47 + r * .4 + Math.floor(i / 20) * .5;
+    const e = fresh[i], f = e === null ? 0x9db9bd : e > 3 ? 0x58b36f : e > 1.3 ? 0xf2b83a : 0xc8473d, k = i % 20, r = Math.floor(k / 5), x = -1.95 - r * .98, z = -5.96 + (k % 5) * .88, y = .47 + r * .4 + Math.floor(i / 20) * .5;
     setI(crates, i, x, y, z, 0, e === null ? K.wood : f); setI(fishes, i, x, y + .22, z, .35, e === null ? f : 0xcfe0dc); setI(tails, i, x, y + .22, z, .35, e === null ? f : 0xcfe0dc);
   }
   for (let i = 0; i < w; i++) { const l = Math.floor(i / 20), a = i * 2.4, r = .66 * Math.sqrt((i % 20) / 20) * (1 - l * .1), y = 1.02 + l * .24; setI(dead, i, -2.7 + Math.cos(a) * r, y, -.75 + Math.sin(a) * r, a, 0x9aa57c); setI(deadT, i, -2.7 + Math.cos(a) * r, y, -.75 + Math.sin(a) * r, a, 0x7d8a63); }
   const c = Math.min(8, n); for (let i = 0; i < c; i++) { setI(show, i, -1.6 + i * .52, 1.14, 7.4, .3, 0x9db9bd); setI(showT, i, -1.6 + i * .52, 1.14, 7.4, .3, 0x9db9bd); }
   crates.count = fishes.count = tails.count = n; dead.count = deadT.count = w; show.count = showT.count = c; flush([crates, fishes, tails, dead, deadT, show, showT]);
-  if (total !== binN) { binN = total; if (binLabel) { bin.remove(binLabel); binLabel.material.map.dispose(); binLabel.material.dispose(); } binLabel = label('Tonne: ' + kg(total), '#c8473d', .34, false); binLabel.position.y = 1.75 + Math.min(1.7, w / 85); bin.add(binLabel); }
+  if (binText !== binN) { binN = binText; if (binLabel) { bin.remove(binLabel); binLabel.material.map.dispose(); binLabel.material.dispose(); } binLabel = label(binText, '#c8473d', .34, false); binLabel.position.y = 1.75 + Math.min(1.7, w / 85); bin.add(binLabel); }
   for (const k in props) props[k].visible = !!S.up[k]; lampBad.visible = S.fault; lampOk.visible = !S.fault;
 }
 
@@ -237,9 +261,11 @@ function update(dt, now, st) {                              // st: { at, heading
   if (!st.calm) { sky.material.uniforms.t.value = now / 1000; boat.position.y = -.55 + Math.sin(now / 800) * .09; boat.rotation.z = Math.sin(now / 1100) * .02; foam.forEach((f, i) => { f.position.y = -.74 + Math.sin(now / 900 + i) * .03; f.scale.x = 1 + Math.sin(now / 1300 + i * 2) * .25; }); for (const id in ST) ST[id].ring.scale.setScalar(1 + Math.sin(now / 300) * .06); }
   gulls.forEach((g, i) => { const a = (st.calm ? 0 : now / 5200) + i * 2.1, r = 8 + i * 2; g.position.set(Math.cos(a) * r, 5.6 + i * .9, -8 + Math.sin(a) * r * .8); g.rotation.y = -a; const f = st.calm ? .2 : Math.sin(now / 130 + i) * .5; g.wings[0].rotation.z = -f; g.wings[1].rotation.z = f; });
   for (const id in ST) { const g = ST[id].label.parent.position; ST[id].label.visible = id !== st.at && near(g.x, g.z) > 5; } if (binLabel) binLabel.visible = near(bin.position.x, bin.position.z) > 3.5;
+  for (let i = popping.length; i--;) { const o = popping[i]; o.t += dt * 1.6; const t = Math.min(1, o.t); o.g.scale.setScalar(st.calm ? 1 : Math.max(.01, 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2))); if (t >= 1) popping.splice(i, 1); }
+  if (!st.calm) extraBoats.forEach((b, i) => { b.position.y = -.55 + Math.sin(now / 850 + i * 1.7) * .09; });
   render();
   // Schwache Geräte: Auflösung senken statt ruckeln
   if (++frames > 40 && dt > .034) { if (++slow > 45 && ratio > .8) { ratio = Math.max(.75, ratio * .75); slow = 0; frames = 0; resize(); } } else slow = Math.max(0, slow - 1);
 }
-return { player, ST, clickable, camera, guest, float, fly, drawStock, update, stride, arrive: () => { truckT = 0; }, drag: r => { look = Math.max(-2.6, Math.min(2.6, look + r)); }, heading: () => yaw + look };
+return { player, ST, clickable, camera, guest, float, fly, drawStock, grow, PIER, pierOpen, blocks, update, stride, arrive: () => { truckT = 0; }, drag: r => { look = Math.max(-2.6, Math.min(2.6, look + r)); }, heading: () => yaw + look };
 };

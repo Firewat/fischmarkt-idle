@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fischmarkt Idle</title><meta name="description" content="Baue eine Lieferkette, die läuft, ohne Fisch zu verschwenden.">
+<title>Fischmarkt Idle</title><meta name="description" content="Baue in 20 Minuten das größte Fischunternehmen, ohne Fisch zu verschwenden.">
 <meta name="theme-color" content="#123b4a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='82' font-size='82'%3E🐟%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <canvas id="world" aria-label="3D-Fischmarkt. Die Knöpfe unten führen zu allen Stationen."></canvas>
 <header id="hud" hidden>
-  <div class="dayrow"><b id="day"></b><span id="phase"></span></div>
-  <div class="bar"><i id="barfill"></i><s></s></div>
-  <div class="stats"><div><small>Kasse</small><b id="cash"></b></div><div><small>Fisch gerettet</small><b id="saved"></b></div><div><small>Kunden versorgt</small><b id="served"></b></div></div>
+  <div class="dayrow"><b id="day"></b><span id="left"></span></div>
+  <div class="bar"><i id="barfill"></i></div>
+  <div class="stats"><div class="wide"><small>Punkte</small><b id="score"></b></div><div><small>Kasse</small><b id="cash"></b></div><div><small>Tonne</small><b id="waste"></b></div><div id="rankbox"><small>Platz</small><b id="rank"></b></div></div>
   <button id="tip"></button>
 </header>
 <div id="bottom" hidden>
@@ -19,7 +19,7 @@
 </div>
 <div id="toast" role="status"></div>
 <div id="overlay"><div id="card"></div></div>
-<script src="three.min.js"></script><script src="engine.js"></script><script src="world.js"></script>
+<script src="three.min.js"></script><script src="config.js"></script><script src="net.js"></script><script src="engine.js"></script><script src="world.js"></script>
 <script>/* Schrift zuerst laden, damit sie auch auf den 3D-Schildern erscheint */
 Promise.race([document.fonts.load('56px "Dela Gothic One"', 'Fischmarkt'), new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(() => { const s = document.createElement('script'); s.src = 'game.js'; document.body.append(s); });</script>
 </body></html>
